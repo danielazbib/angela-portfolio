@@ -94,6 +94,9 @@ automatically redeploy on Vercel** — that's the "develop in the future" workfl
 code (e.g. `src/data/projects.js` to add a new project) → `git commit` → `git push` →
 Vercel rebuilds automatically within ~60 seconds.
 
+**Live site:** https://angela-portfolio-ashy.vercel.app
+**GitHub repo:** https://github.com/danielazbib/angela-portfolio
+
 ### Alternative hosts
 Netlify and GitHub Pages both work too if you'd rather use one of those instead of
 Vercel — see below.
