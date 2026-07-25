@@ -1,0 +1,31 @@
+{
+  "name": "angela-portfolio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:ghpages": "cross-env VITE_BASE_PATH=/angela-portfolio/ vite build && cp dist/index.html dist/404.html",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "deploy": "npm run build:ghpages && gh-pages -d dist"
+  },
+  "dependencies": {
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "cross-env": "^10.1.0",
+    "gh-pages": "^6.3.0",
+    "oxlint": "^1.71.0",
+    "vite": "^8.1.1"
+  }
+}
