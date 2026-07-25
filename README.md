@@ -60,27 +60,54 @@ to touch `siteContent.js` / `projects.js`, not the components.
 
 ## Deployment
 
-The app is a static site (no server/backend needed), so any static host works. Pick one:
+The app is a static site (no server/backend needed), so any static host works. This repo
+is already a git repository with one commit (`git log` to see it) — you just need to push
+it to your own GitHub account and connect Vercel. Total time: about 5 minutes.
 
-### Option A — Vercel (recommended, fastest)
-1. Push this folder to a GitHub repo.
-2. Go to [vercel.com/new](https://vercel.com/new), import the repo.
+### Step 1 — Push to your GitHub account
+1. Go to [github.com/new](https://github.com/new) and create a new **empty** repository
+   (don't initialize it with a README/license/gitignore — this project already has
+   those). Name it whatever you like, e.g. `angela-portfolio`.
+2. In a terminal, inside this project folder, run the 3 commands GitHub shows you under
+   "…or push an existing repository from the command line", which look like:
+   ```bash
+   git remote add origin https://github.com/<your-username>/<your-repo-name>.git
+   git branch -M main
+   git push -u origin main
+   ```
+   (This repo is already committed and already on branch `main`, so you mainly need the
+   `remote add` + `push` lines — git will tell you if a step is redundant.)
+
+### Step 2 — Connect Vercel (recommended host)
+1. Go to [vercel.com/new](https://vercel.com/new) and sign in **with your GitHub
+   account** (this also grants Vercel permission to auto-deploy future pushes).
+2. Import the repo you just pushed.
 3. Framework preset: **Vite** (auto-detected). Build command `npm run build`, output
-   dir `dist` (auto-detected).
-4. Deploy. You'll get a URL like `angela-portfolio.vercel.app` — add a custom domain
-   later if you want, or use that URL directly on LinkedIn/your resume.
-   (`vercel.json` is already included with the SPA rewrite rule it needs.)
+   directory `dist` (both auto-detected — `vercel.json` is already included with the SPA
+   rewrite rule it needs).
+4. Click **Deploy**. In about a minute you'll get a live URL like
+   `https://angela-portfolio.vercel.app` — this is what you'd put on LinkedIn/your resume
+   (a custom domain can be attached later under the project's "Domains" settings).
 
-### Option B — Netlify
-1. Push this folder to a GitHub repo.
+From now on, **any future change you push to the `main` branch on GitHub will
+automatically redeploy on Vercel** — that's the "develop in the future" workflow: edit
+code (e.g. `src/data/projects.js` to add a new project) → `git commit` → `git push` →
+Vercel rebuilds automatically within ~60 seconds.
+
+### Alternative hosts
+Netlify and GitHub Pages both work too if you'd rather use one of those instead of
+Vercel — see below.
+
+**Netlify**
+1. Push this folder to a GitHub repo (Step 1 above).
 2. Go to [app.netlify.com](https://app.netlify.com) → "Add new site" → "Import an
    existing project" → pick the repo.
 3. Build command: `npm run build`. Publish directory: `dist`.
 4. Deploy. You'll get a URL like `angela-portfolio.netlify.app`.
    (`public/_redirects` is already included with the SPA rewrite rule it needs.)
 
-### Option C — GitHub Pages (free, on your GitHub username)
-1. Push this folder to a GitHub repo named e.g. `angela-portfolio`.
+**GitHub Pages** (free, on your GitHub username, no Vercel/Netlify account needed)
+1. Push this folder to a GitHub repo named e.g. `angela-portfolio` (Step 1 above).
 2. If your repo name isn't `angela-portfolio`, edit the `build:ghpages` script in
    `package.json` to match: `VITE_BASE_PATH=/<your-repo-name>/`.
 3. Run:
