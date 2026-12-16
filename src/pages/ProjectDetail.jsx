@@ -1,48 +1,79 @@
 import { Link, useParams, Navigate } from "react-router-dom";
-import projects from "../data/projects";
+import { showcase } from "../data/showcase";
 import ProjectSections from "../components/ProjectSections";
-import "./ProjectDetail.css";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
-  const index = projects.findIndex((p) => p.slug === slug);
+  const index = showcase.findIndex((p) => p.slug === slug);
 
   if (index === -1) {
     return <Navigate to="/work" replace />;
   }
 
-  const project = projects[index];
-  const next = projects[(index + 1) % projects.length];
+  const project = showcase[index];
+  const next = showcase[(index + 1) % showcase.length];
+  const title = project.title.replace(/^"|"$/g, "");
 
   return (
-    <div className="project-detail">
-      <section className="page-hero">
-        <div className="container">
-          <Link to="/work" className="project-detail__back">
-            &larr; All Work
+    <article aria-labelledby="case-title">
+      <section className="case-head">
+        <div className="w">
+          <Link to="/work" className="tl">
+            ← All work
           </Link>
-          <p className="eyebrow">{project.tagline}</p>
-          <h1>{project.title}</h1>
+          <span className="lbl case-head__kicker">{project.tagline}</span>
+          <h1 id="case-title" className="page-title">
+            {title}
+          </h1>
+          {project.facts && (
+            <dl className="facts g4">
+              {project.facts.map(([k, v]) => (
+                <div key={k}>
+                  <dt className="lbl">{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </div>
       </section>
 
-      <section className="section-tight">
-        <div className="container">
+      <section className="case-body">
+        <div className="w">
           <ProjectSections sections={project.sections} />
         </div>
       </section>
 
-      <section className="project-detail__next">
-        <div className="container project-detail__next-inner">
-          <div>
-            <p className="eyebrow">Next Project</p>
-            <h2>{next.title}</h2>
+      {project.results && (
+        <section className="results" aria-labelledby="results-title">
+          <div className="bulbs" aria-hidden="true" />
+          <div className="w results__inner">
+            <h2 id="results-title" className="lbl lbl--lime">
+              Results
+            </h2>
+            <div className="results__grid g">
+              {project.results.map((r) => (
+                <div key={r.label}>
+                  <div className="results__value">{r.value}</div>
+                  <p className="results__label">{r.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
-          <Link to={`/work/${next.slug}`} className="btn">
-            View Project &rarr;
+        </section>
+      )}
+
+      <section aria-label="Next project" className="next">
+        <div className="w">
+          <Link to={`/work/${next.slug}`} className="next__card" style={{ background: next.color === "#E9E2D4" ? "#DCDA7F" : next.color }}>
+            <div>
+              <span className="lbl">Next project</span>
+              <div className="next__title">{next.title.replace(/^"|"$/g, "")} →</div>
+              <div className="next__blurb">{next.blurb}</div>
+            </div>
           </Link>
         </div>
       </section>
-    </div>
+    </article>
   );
 }

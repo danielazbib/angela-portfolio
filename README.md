@@ -1,5 +1,12 @@
 # Angela Fernanda Sanchez — Portfolio
 
+**Redesign (Dec 2026):** "Queens-born scrapbook" in a theatre. A red velvet curtain opens on
+the home page (once per visit, replayable from "Curtain call" in the footer, skipped with
+Reduce Motion), a marquee of proof points, featured "acts", sticky-note process cards and
+polaroids. Look and copy follow `DESIGN.md` and the MVP wireframe. Fonts: Instrument Serif,
+DM Sans, DM Mono, Mrs Saint Delafield. Presentation data (order, colors, stats, filters)
+lives in `src/data/showcase.js`; case-study copy stays in `src/data/projects.js`.
+
 A clean, recruiter-friendly React rebuild of the original Wix site
 (`angelasanchez2019.wixsite.com/mysite`). Built with **Vite + React 19 + React Router**,
 plain CSS (no heavy UI framework), and zero unnecessary dependencies for fast load times.
@@ -52,7 +59,8 @@ src/
   components/     Header, Footer, Layout, ProjectCard, ProjectSections, ScrollToTop
   data/            siteContent.js (home/about/contact copy), projects.js (all 9 case studies)
   pages/           Home, About, Work, ProjectDetail, NotFound
-  styles/          global.css (design tokens: color, type, spacing)
+  data/showcase.js featured order, colors, filter tags and headline stats
+  styles/          global.css (all styles and design tokens)
 ```
 
 All content lives in `src/data/` — to edit copy, links, or add a project, you only need
