@@ -1,103 +1,67 @@
-import "./ProjectSections.css";
-
 function TextBlock({ block }) {
   return (
-    <div className="proj-block proj-block--text">
-      {block.eyebrow && <p className="eyebrow">{block.eyebrow}</p>}
-      {block.heading && <h2>{block.heading}</h2>}
-      {block.body && <p className="proj-block__body">{block.body}</p>}
+    <div className="pblock pblock--text">
+      {block.eyebrow && <span className="lbl">{block.eyebrow}</span>}
+      {block.heading && <h2 className="h2">{block.heading}</h2>}
+      {block.body && <p className="pblock__body">{block.body}</p>}
     </div>
+  );
+}
+
+function Maybelink({ href, children }) {
+  return href ? (
+    <a href={href} target="_blank" rel="noreferrer">
+      {children}
+    </a>
+  ) : (
+    children
   );
 }
 
 function ImageBlock({ block }) {
-  const image = (
-    <img
-      src={block.src}
-      alt={block.alt || ""}
-      loading="lazy"
-      className={`proj-block__img ${block.portrait ? "is-portrait" : ""}`}
-    />
-  );
-
   return (
-    <div className="proj-block proj-block--image">
-      {block.link ? (
-        <a href={block.link} target="_blank" rel="noreferrer">
-          {image}
-        </a>
-      ) : (
-        image
-      )}
-    </div>
+    <figure className={`pblock pblock--image${block.portrait ? " is-portrait" : ""}`}>
+      <Maybelink href={block.link}>
+        <img src={block.src} alt={block.alt || ""} loading="lazy" />
+      </Maybelink>
+    </figure>
   );
 }
 
 function GalleryBlock({ block }) {
-  const content = (
-    <div
-      className="proj-gallery"
-      style={{ "--cols": block.columns || 3 }}
-    >
-      {block.images.map((image, idx) => (
-        <img
-          key={idx}
-          src={image.src}
-          alt={image.alt || ""}
-          loading="lazy"
-          className={`proj-gallery__img ${image.portrait ? "is-portrait" : ""}`}
-        />
-      ))}
-    </div>
-  );
-
   return (
-    <div className="proj-block proj-block--gallery">
-      {block.link ? (
-        <a href={block.link} target="_blank" rel="noreferrer">
-          {content}
-        </a>
-      ) : (
-        content
-      )}
+    <div className="pblock pblock--gallery">
+      <Maybelink href={block.link}>
+        <div className="pgallery" style={{ "--cols": block.columns || 3 }}>
+          {block.images.map((image, idx) => (
+            <img key={idx} src={image.src} alt={image.alt || ""} loading="lazy" style={{ "--tilt": `${[-1.5, 1, -0.5, 1.5][idx % 4]}deg` }} />
+          ))}
+        </div>
+      </Maybelink>
     </div>
   );
 }
 
 function LinksBlock({ block }) {
   return (
-    <div className="proj-block proj-block--links">
+    <div className="pblock pblock--links">
       {block.links.map((link) => (
-        <a
-          key={link.url}
-          href={link.url}
-          target="_blank"
-          rel="noreferrer"
-          className="btn btn-outline"
-        >
-          {link.label} &rarr;
+        <a key={link.url} href={link.url} target="_blank" rel="noreferrer" className="btn btn--outline">
+          {link.label} →
         </a>
       ))}
     </div>
   );
 }
 
+const blocks = { text: TextBlock, image: ImageBlock, gallery: GalleryBlock, links: LinksBlock };
+
 export default function ProjectSections({ sections }) {
   return (
-    <div className="proj-sections">
+    <div className="psections">
       {sections.map((block, idx) => {
-        switch (block.type) {
-          case "text":
-            return <TextBlock key={idx} block={block} />;
-          case "image":
-            return <ImageBlock key={idx} block={block} />;
-          case "gallery":
-            return <GalleryBlock key={idx} block={block} />;
-          case "links":
-            return <LinksBlock key={idx} block={block} />;
-          default:
-            return null;
-        }
+        const Block = blocks[block.type];
+        return Block ? <Block key={idx} block={block} /> : null;
       })}
     </div>
   );
